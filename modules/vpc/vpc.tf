@@ -13,6 +13,7 @@ resource "aws_vpc" "this" {
 }
 
 # public-subnets
+# checkov:skip=CKV_AWS_130 reason="This is a public subnet; instances require public IPs for ALB and Bastion access"
 resource "aws_subnet" "public" {
   count                   = length(var.public_cidr_block)
   vpc_id                  = aws_vpc.this.id
