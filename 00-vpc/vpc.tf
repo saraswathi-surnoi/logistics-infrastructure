@@ -21,7 +21,7 @@ resource "aws_default_security_group" "default" {
 }
 
 
-
+# flow logs
 resource "aws_flow_log" "vpc_flow_log" {
   log_destination_type = "cloud-watch-logs"
   iam_role_arn          = aws_iam_role.vpc_flow_log_role.arn
@@ -73,9 +73,13 @@ resource "aws_iam_role_policy" "vpc_flow_log_policy" {
           "logs:DescribeLogGroups",
           "logs:DescribeLogStreams"
         ]
-        Resource = "*"
+        Resource = [
+          aws_cloudwatch_log_group.vpc_flow_log_group.arn,
+          "${aws_cloudwatch_log_group.vpc_flow_log_group.arn}:*"
+        ]
       }
     ]
   })
 }
+
 
