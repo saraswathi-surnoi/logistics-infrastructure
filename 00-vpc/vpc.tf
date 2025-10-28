@@ -46,22 +46,36 @@ resource "aws_iam_role" "vpc_flow_log_role" {
 }
 
 resource "aws_iam_role_policy" "vpc_flow_log_policy" {
-  name   = "vpc-flow-log-policy"
-  role   = aws_iam_role.vpc_flow_log_role.id
+  name = "vpc-flow-log-policy"
+  role = aws_iam_role.vpc_flow_log_role.id
+
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [
       {
+        Effect = "Allow"
         Action = [
-          "logs:CreateLogGroup",
           "logs:CreateLogStream",
-          "logs:PutLogEvents",
+          "logs:PutLogEvents"
+        ]
+        Resource = "${aws_cloudwatch_log_group.vpc_flow_log_group.arn}:*"
+      },
+      {
+        Effect = "Allow"
+        Action = [
+          "logs:CreateLogGroup"
+        ]
+        Resource = aws_cloudwatch_log_group.vpc_flow_log_group.arn
+      },
+      {
+        Effect = "Allow"
+        Action = [
           "logs:DescribeLogGroups",
           "logs:DescribeLogStreams"
         ]
-        Effect   = "Allow"
         Resource = "*"
       }
     ]
   })
 }
+
