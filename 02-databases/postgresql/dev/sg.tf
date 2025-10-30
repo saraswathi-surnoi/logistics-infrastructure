@@ -20,6 +20,7 @@ resource "aws_security_group_rule" "user_db_ingress_rules" {
   cidr_blocks = ["0.0.0.0/0"]
   # source_security_group_id = 
   security_group_id = aws_security_group.user_db.id
+  description       = "Allow inbound PostgreSQL connections from backend on port ${var.backend_ports[count.index]}"
 }
 
 resource "aws_security_group_rule" "user_db_sg_egress_rules" {
@@ -29,4 +30,6 @@ resource "aws_security_group_rule" "user_db_sg_egress_rules" {
   protocol          = "-1"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = aws_security_group.user_db.id
+  description       = "Allow all outbound traffic from RDS instance for updates, backups, and monitoring"
+
 }
