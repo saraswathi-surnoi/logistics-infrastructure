@@ -6,8 +6,8 @@ terraform {
     }
   }
   backend "s3" {
-    bucket       = "logistics-mot-cloudwatch"
-    key          = "cloudwatch"
+    bucket       = "logistics-mot-vpc"
+    key          = "vpc"
     region       = "ap-south-1"
     use_lockfile = true
     encrypt      = true
@@ -18,7 +18,7 @@ provider "aws" {
   region = "ap-south-1"
   default_tags {
     tags = {
-      Project     = "logistics-mot"
+      Project     = "logistics-mot-vpc"
       Environment = terraform.workspace
       ManagedBy   = "Terraform"
       Owner       = "DevOpsTeam"
