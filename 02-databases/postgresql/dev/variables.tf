@@ -38,7 +38,7 @@ variable "publicly_accessible" {
 }
 
 variable "performance_insights_enabled" {
-  default = true
+  default = false
 }
 
 variable "rds_tags" {
