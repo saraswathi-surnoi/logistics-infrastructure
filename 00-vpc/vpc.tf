@@ -12,8 +12,33 @@ module "vpc" {
 resource "aws_default_security_group" "default" {
   vpc_id = module.vpc.vpc_id
 
-  ingress = []
-  egress  = []
+  ingress = [
+    # {
+    #   description      = "Allow SSH"
+    #   from_port        = 22
+    #   to_port          = 22
+    #   protocol         = "tcp"
+    #   cidr_blocks      = ["0.0.0.0/0"]
+    #   ipv6_cidr_blocks = []
+    #   prefix_list_ids  = []
+    #   security_groups  = []
+    #   self             = false
+    # },
+
+  ]
+  egress  = [
+    # {
+    #   description      = "Allow all outbound traffic"
+    #   from_port        = 0
+    #   to_port          = 0
+    #   protocol         = "-1"
+    #   cidr_blocks      = ["0.0.0.0/0"]
+    #   ipv6_cidr_blocks = []
+    #   prefix_list_ids  = []
+    #   security_groups  = []
+    #   self             = false
+    # },
+  ]
 
   tags = merge(var.vpc_tags, {
     Name = "${var.project}-${local.environment[terraform.workspace]}-default-sg"
