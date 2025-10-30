@@ -65,6 +65,10 @@ variable "backup_retention_period" {
   default = 2
 }
 
+variable "deletion_protection" {
+  default = false
+}
+
 # prefer to take ssm parameter, for testing 
 variable "username" {
   sensitive = true
