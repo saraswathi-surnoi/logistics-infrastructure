@@ -15,6 +15,7 @@ resource "aws_db_instance" "user_db" {
   publicly_accessible          = var.publicly_accessible 
   performance_insights_enabled = var.performance_insights_enabled 
   backup_retention_period      = var.backup_retention_period 
+  # multi_az               = var.multi_az
   tags = merge(
     var.rds_tags,
     local.common_tags,
