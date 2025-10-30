@@ -16,4 +16,13 @@ terraform {
 
 provider "aws" {
   region = "ap-south-1"
+  default_tags {
+    tags = {
+      Project     = "fusioniq"
+      Environment = terraform.workspace
+      ManagedBy   = "Terraform"
+      Owner       = "DevOpsTeam"
+      CostCenter  = "CC-1234"
+    }
+  }
 }
