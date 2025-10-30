@@ -10,11 +10,12 @@ resource "aws_db_instance" "user_db" {
   username                     = data.aws_ssm_parameter.username.value
   password                     = data.aws_ssm_parameter.password.value
   parameter_group_name         = aws_db_parameter_group.user_db_postgres_custom.name
-  skip_final_snapshot          = var.skip_final_snapshot 
+  skip_final_snapshot          = var.skip_final_snapshot
   vpc_security_group_ids       = [aws_security_group.user_db.id]
-  publicly_accessible          = var.publicly_accessible 
-  performance_insights_enabled = var.performance_insights_enabled 
-  backup_retention_period      = var.backup_retention_period 
+  publicly_accessible          = var.publicly_accessible
+  performance_insights_enabled = var.performance_insights_enabled
+  backup_retention_period      = var.backup_retention_period
+  deletion_protection          = var.deletion_protection
   # multi_az               = var.multi_az
   tags = merge(
     var.rds_tags,
