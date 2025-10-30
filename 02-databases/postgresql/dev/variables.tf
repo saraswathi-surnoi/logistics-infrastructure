@@ -11,8 +11,34 @@ variable "environment" {
 }
 
 variable "instance_class" {
-  type = string
   default = "db.t3.small"
+}
+variable "engine" {
+  default = "postgres"
+}
+
+variable "engine_version" {
+  default = "17.5"
+}
+
+variable "allocated_storage" {
+  default = 20
+}
+
+variable "apply_immediately" {
+  default = false
+}
+
+variable "skip_final_snapshot" {
+  default = true
+}
+
+variable "publicly_accessible" {
+  default = false
+}
+
+variable "performance_insights_enabled" {
+  default = true
 }
 
 variable "rds_tags" {
@@ -33,6 +59,10 @@ variable "sg_tags" {
 
 variable "backend_ports" {
   default = [5432]
+}
+
+variable "backup_retention_period" {
+  default = 2
 }
 
 # prefer to take ssm parameter, for testing 
