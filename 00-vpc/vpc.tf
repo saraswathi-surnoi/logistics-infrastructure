@@ -14,31 +14,22 @@ resource "aws_default_security_group" "default" {
   vpc_id = module.vpc.vpc_id
 
   ingress = [
-    # {
-    #   description      = "Allow SSH"
-    #   from_port        = 22
-    #   to_port          = 22
-    #   protocol         = "tcp"
-    #   cidr_blocks      = ["0.0.0.0/0"]
-    #   ipv6_cidr_blocks = []
-    #   prefix_list_ids  = []
-    #   security_groups  = []
-    #   self             = false
-    # },
-
+    {
+      description = "Allow all inbound traffic from VPN CIDR"
+      from_port   = 0
+      to_port     = 0
+      protocol    = "-1"                   # -1 means all protocols
+      cidr_blocks = ["192.168.0.0/20"]      # <-- Replace with your VPN CIDR
+    }
   ]
-  egress  = [
-    # {
-    #   description      = "Allow all outbound traffic"
-    #   from_port        = 0
-    #   to_port          = 0
-    #   protocol         = "-1"
-    #   cidr_blocks      = ["0.0.0.0/0"]
-    #   ipv6_cidr_blocks = []
-    #   prefix_list_ids  = []
-    #   security_groups  = []
-    #   self             = false
-    # },
+  egress = [
+    {
+      description = "Allow all outbound traffic to anywhere"
+      from_port   = 0
+      to_port     = 0
+      protocol    = "-1"
+      cidr_blocks = ["0.0.0.0/0"]
+    }
   ]
 
   tags = merge(var.vpc_tags, {
