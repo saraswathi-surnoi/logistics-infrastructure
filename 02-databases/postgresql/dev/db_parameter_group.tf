@@ -1,6 +1,6 @@
 resource "aws_db_parameter_group" "user_db_postgres_custom" {
   name        = "logistics-mot-custom-user-db-postgres-params"
-  family      = "postgres15"
+  family      = "postgres17"
   description = "Custom PostgreSQL parameters for Logistics"
 
   # Session and transaction safety
