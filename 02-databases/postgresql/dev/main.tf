@@ -27,7 +27,7 @@ resource "aws_db_instance" "user_db" {
   )
 }
 
-resource "aws_route53_record" "rds_record" {
+resource "aws_route53_record" "user_db_record" {
   zone_id = aws_route53_zone.private_zone.zone_id
   name    = "user"
   type    = "CNAME"
@@ -63,7 +63,7 @@ resource "aws_db_instance" "manufacturer_db" {
   )
 }
 
-resource "aws_route53_record" "rds_record" {
+resource "aws_route53_record" "manufacturer_db_record" {
   zone_id = aws_route53_zone.private_zone.zone_id
   name    = "manufacturer"
   type    = "CNAME"
