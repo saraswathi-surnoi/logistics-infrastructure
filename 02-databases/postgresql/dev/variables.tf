@@ -79,3 +79,8 @@ variable "password" {
   sensitive = true
   default   = ""
 }
+
+
+variable "private_zone" {
+  default = "dev.logistics"
+}

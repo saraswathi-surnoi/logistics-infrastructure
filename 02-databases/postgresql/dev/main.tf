@@ -27,7 +27,7 @@ resource "aws_db_instance" "user_db" {
 }
 
 resource "aws_route53_zone" "private_zone" {
-  name = "${var.project}-${var.environment}-user-db"
+  name = var.private_zone
   vpc {
     vpc_id = data.aws_ssm_parameter.vpc_id.value
   }
@@ -35,7 +35,7 @@ resource "aws_route53_zone" "private_zone" {
 
 resource "aws_route53_record" "rds_record" {
   zone_id = aws_route53_zone.private_zone.zone_id
-  name    = "userdb.dev.logistics"
+  name    = "user"
   type    = "CNAME"
   ttl     = 1
   records = [aws_db_instance.user_db.address]
