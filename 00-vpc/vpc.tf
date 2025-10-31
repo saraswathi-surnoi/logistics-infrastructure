@@ -16,6 +16,13 @@ resource "aws_default_security_group" "default" {
   ingress = [
     {
       description = "Allow all inbound traffic from VPN CIDR"
+      from_port   = 22
+      to_port     = 22
+      protocol    = "tcp"                   # -1 means all protocols
+      cidr_blocks = ["192.168.0.0/20"]      # <-- Replace with your VPN CIDR
+    },
+    {
+      description = "Allow all inbound traffic from VPN CIDR"
       from_port   = 0
       to_port     = 0
       protocol    = "-1"                   # -1 means all protocols
