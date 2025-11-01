@@ -34,7 +34,7 @@ resource "aws_route53_record" "rds_records" {
   for_each = module.database
 
   zone_id = aws_route53_zone.private_zone.zone_id
-  name    = "${each.key}.${var.environment}.${var.project}" # e.g., user.dev.logistics
+  name    = "${each.key}.${var.environment}.logistics" # e.g., user.dev.logistics
   type    = "CNAME"
   ttl     = 300
 
