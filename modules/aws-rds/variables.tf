@@ -34,9 +34,6 @@ variable "apply_immediately" {
   default = false
 }
 
-variable "max_allocated_storage" {
-  
-}
 
 variable "skip_final_snapshot" {
   default = true
