@@ -31,7 +31,7 @@ module "database" {
 
 # --- Private Route 53 Record for each RDS instance ---
 resource "aws_route53_record" "rds_records" {
-  for_each = module.database.address_endpoint
+  for_each = module.database
 
   zone_id = aws_route53_zone.private_zone.zone_id
   name    = "${each.key}.${var.environment}.${var.project}" # e.g., user.dev.logistics
@@ -39,5 +39,5 @@ resource "aws_route53_record" "rds_records" {
   ttl     = 300
 
   # Each module exposes the RDS address output
-  records = [each.value.address]
+  records = [each.value.address_endpoint]
 }
