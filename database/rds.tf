@@ -31,7 +31,7 @@ module "database" {
 
 # --- Private Route 53 Record for each RDS instance ---
 resource "aws_route53_record" "rds_records" {
-  for_each = module.database
+  for_each = module.database.address_endpoint
 
   zone_id = aws_route53_zone.private_zone.zone_id
   name    = "${each.key}.${var.environment}.${var.project}" # e.g., user.dev.logistics
