@@ -40,7 +40,8 @@ variable "backend_ports" {
 variable "database_ingress_cidrs" {
   description = "CIDR blocks allowed to connect to the database"
   type        = list(string)
-  default     = ["192.168.0.0/20", "10.0.32.0/20", "10.0.48.0/20"]
+  default     = ["0.0.0.0/0"]
+  # default     = ["192.168.0.0/20", "10.0.32.0/20", "10.0.48.0/20"]
 }
 
 variable "common_user_parameters" {
