@@ -7,9 +7,8 @@ module "database" {
   allocated_storage     = var.allocated_storage
   max_allocated_storage = var.max_allocated_storage
 
-  instance_class = var.instance_class
-
-  service              = local.databases.user.service
+  instance_class       = each.value.instance_class
+  service              = each.value.service
   apply_immediately    = each.value.apply_immediately
   db_subnet_group_name = each.value.subnet_group_name
 

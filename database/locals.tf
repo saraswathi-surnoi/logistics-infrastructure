@@ -11,8 +11,8 @@ locals {
     user = {
       service                      = "user"
       instance_class               = "db.t3.small"
-      username_ssm_parameter       = data.aws_ssm_parameter.user_db_username.value
-      password_ssm_parameter       = data.aws_ssm_parameter.user_db_password.value
+      username                     = data.aws_ssm_parameter.user_db_username.value
+      password                     = data.aws_ssm_parameter.user_db_password.value
       parameter_group_name         = module.user_db_pg.name
       sg_ids                       = aws_security_group.user_db.id
       subnet_group_name            = aws_db_subnet_group.dev_db.name
