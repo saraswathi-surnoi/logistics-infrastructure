@@ -1,8 +1,10 @@
 module "database" {
-  for_each    = local.databases
-  source      = "../modules/aws-rds"
-  project     = var.project
-  environment = var.environment
+  for_each       = local.databases
+  source         = "../modules/aws-rds"
+  project        = var.project
+  environment    = var.environment
+  engine         = var.engine
+  engine_version = var.engine_version
 
   allocated_storage     = var.allocated_storage
   max_allocated_storage = var.max_allocated_storage
@@ -25,4 +27,17 @@ module "database" {
   monitoring_interval          = each.value.monitoring_interval
   monitoring_role_arn          = each.value.monitoring_role_arn
   multi_az                     = each.value.multi_az
+}
+
+# --- Private Route 53 Record for each RDS instance ---
+resource "aws_route53_record" "rds_records" {
+  for_each = module.database
+
+  zone_id = aws_route53_zone.private_zone.zone_id
+  name    = "${each.key}.${var.environment}.${var.project}" # e.g., user.dev.logistics
+  type    = "CNAME"
+  ttl     = 300
+
+  # Each module exposes the RDS address output
+  records = [each.value.address]
 }

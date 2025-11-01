@@ -2,17 +2,10 @@ variable "project" {
   default = "logistics-mot"
 }
 
-variable "description" {
-  default = ""
-}
-
 variable "environment" {
   default = "dev"
 }
 
-variable "instance_class" {
-  default = "db.t3.small"
-}
 variable "engine" {
   default = "postgres"
 }
@@ -29,29 +22,7 @@ variable "max_allocated_storage" {
   default = 30
 }
 
-variable "apply_immediately" {
-  default = false
-}
 
-variable "skip_final_snapshot" {
-  default = true
-}
-
-variable "publicly_accessible" {
-  default = false
-}
-
-variable "performance_insights_enabled" {
-  default = false
-}
-
-variable "rds_tags" {
-  default = {
-    component  = "db",
-    created    = "royal-1158",
-    maintained = "devops-team"
-  }
-}
 
 variable "sg_tags" {
   default = {
@@ -66,23 +37,10 @@ variable "backend_ports" {
   default = [5432]
 }
 
-variable "backup_retention_period" {
-  default = 2
-}
-
-variable "deletion_protection" {
-  default = false
-}
-
-# prefer to take ssm parameter, for testing 
-variable "username" {
-  sensitive = true
-  default   = ""
-}
-
-variable "password" {
-  sensitive = true
-  default   = ""
+variable "database_ingress_cidrs" {
+  description = "CIDR blocks allowed to connect to the database"
+  type        = list(string)
+  default     = ["192.168.0.0/20", "10.0.32.0/20", "10.0.48.0/20"]
 }
 
 variable "common_user_parameters" {
@@ -101,19 +59,6 @@ variable "common_user_parameters" {
   ]
 }
 
-
-variable "monitoring_interval" {
-  default = 0
-}
-
-variable "monitoring_role_arn" {
-  default = null
-}
-
-variable "multi_az" {
-  default = false
-}
-
-variable "service" {
-  default = "user"
+variable "private_zone" {
+  default = "dev.logistics"
 }
