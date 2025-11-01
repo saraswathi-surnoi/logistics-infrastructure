@@ -1,10 +1,7 @@
-# locals {
-#   environment = {
-#     dev  = "dev"
-#     qa   = "qa"
-#     prod = "prod"
-#   }
-# }
+locals {
+  db_secrets = toset(["user"])
+}
+
 
 locals {
   databases = {

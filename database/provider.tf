@@ -18,8 +18,8 @@ provider "aws" {
   region = "ap-south-1"
   default_tags {
     tags = {
-      Project     = "logistics-mot-rds"
-      Environment = terraform.workspace
+      Project     = "logistics-mot"
+      Environment = "dev"
       ManagedBy   = "Terraform"
       Owner       = "DevOpsTeam"
     }
