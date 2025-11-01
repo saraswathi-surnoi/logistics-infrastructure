@@ -102,6 +102,17 @@ variable "common_user_parameters" {
 }
 
 
+variable "monitoring_interval" {
+  default = 0
+}
+
+variable "monitoring_role_arn" {
+  default = null
+}
+
+variable "multi_az" {
+  default = false
+}
 
 variable "service" {
   default = "user"
