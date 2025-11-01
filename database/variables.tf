@@ -86,19 +86,19 @@ variable "password" {
 }
 
 variable "common_user_parameters" {
-    default = [
-        { name = "idle_in_transaction_session_timeout", value = "600000" },
-        { name = "statement_timeout", value = "600000" },
-        { name = "max_connections", value = "300" },
-        { name = "log_statement", value = "all" },
-        { name = "log_min_duration_statement", value = "2000" },
-        { name = "log_connections", value = "1" },
-        { name = "log_disconnections", value = "1" },
-        { name = "log_checkpoints", value = "1" },
-        { name = "log_autovacuum_min_duration", value = "0" },
-        { name = "log_lock_waits", value = "1" },
-        { name = "log_line_prefix", value = "%t:%r:%u@%d:[%p]:" }
-    ]
+  default = [
+    { name = "idle_in_transaction_session_timeout", value = "600000" },
+    { name = "statement_timeout", value = "600000" },
+    { name = "max_connections", value = "300" },
+    { name = "log_statement", value = "all" },
+    { name = "log_min_duration_statement", value = "2000" },
+    { name = "log_connections", value = "1" },
+    { name = "log_disconnections", value = "1" },
+    { name = "log_checkpoints", value = "1" },
+    { name = "log_autovacuum_min_duration", value = "0" },
+    { name = "log_lock_waits", value = "1" },
+    { name = "log_line_prefix", value = "%t:%r:%u@%d:[%p]:" }
+  ]
 }
 
 
