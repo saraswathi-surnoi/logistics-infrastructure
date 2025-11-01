@@ -102,13 +102,11 @@ variable "service" {
 
 # prefer to take ssm parameter, for testing 
 variable "username" {
-  sensitive = true
-  default   = ""
+  type = string
 }
 
 variable "password" {
-  sensitive = true
-  default   = ""
+  type = string
 }
 
 variable "multi_az" {
