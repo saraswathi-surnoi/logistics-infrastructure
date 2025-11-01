@@ -81,7 +81,7 @@ variable "database_rt_tags" {
 }
 
 variable "peering_tags" {
-  type = map
+  type    = map(any)
   default = {}
 }
 
