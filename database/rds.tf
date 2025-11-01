@@ -16,7 +16,7 @@ module "database" {
   password = each.value.password
 
   parameter_group_name         = each.value.parameter_group_name
-  vpc_security_group_ids       = [each.value.sg_id]
+  vpc_security_group_ids       = [each.value.security_group_id]
   skip_final_snapshot          = each.value.skip_final_snapshot
   publicly_accessible          = each.value.publicly_accessible
   performance_insights_enabled = each.value.performance_insights_enabled
