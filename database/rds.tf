@@ -23,7 +23,7 @@ module "database" {
   backup_retention_period      = var.backup_retention_period
   deletion_protection          = var.deletion_protection
 
-#   monitoring_interval          = var.monitoring_interval
-#   monitoring_role_arn          = var.monitoring_role_arn
-#   multi_az                     = var.multi_az
+  monitoring_interval          = var.monitoring_interval
+  monitoring_role_arn          = var.monitoring_role_arn
+  multi_az                     = var.multi_az
 }
