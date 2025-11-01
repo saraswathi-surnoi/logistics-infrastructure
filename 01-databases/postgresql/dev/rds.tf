@@ -1,6 +1,6 @@
 module "database" {
   for_each       = local.databases
-  source         = "../modules/aws-rds"
+  source         = "../../../modules/aws-rds"
   project        = var.project
   environment    = var.environment
   engine         = var.engine

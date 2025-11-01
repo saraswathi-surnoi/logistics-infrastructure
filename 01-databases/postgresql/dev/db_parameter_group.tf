@@ -1,6 +1,6 @@
 # user db
 module "user_db_pg" {
-  source      = "../modules/aws-rds-paramergroup"
+  source      = "../../../modules/aws-rds-paramergroup"
   project     = var.project
   environment = var.environment
   db_name     = "user-db"
