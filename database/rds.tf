@@ -1,29 +1,29 @@
 module "database" {
-  source = "../modules/aws-rds"
-  allocated_storage = var.allocated_storage
+  for_each    = local.databases
+  source      = "../modules/aws-rds"
+  project     = var.project
+  environment = var.environment
+
+  allocated_storage     = var.allocated_storage
   max_allocated_storage = var.max_allocated_storage
 
-  project = var.project
-  environment = var.environment
-  service =  var.service
   instance_class = var.instance_class
-  apply_immediately =  var.apply_immediately
-  db_subnet_group_name         = aws_db_subnet_group.dev_db.name
-  
-  username                     = data.aws_ssm_parameter.user_db_username.value
-  password                     = data.aws_ssm_parameter.user_db_password.value
-  
-  parameter_group_name         = module.user_db_pg.name
-  skip_final_snapshot          = var.skip_final_snapshot
-  
-  vpc_security_group_ids       = [aws_security_group.user_db.id]
-  publicly_accessible          = var.publicly_accessible
-  
-  performance_insights_enabled = var.performance_insights_enabled
-  backup_retention_period      = var.backup_retention_period
-  deletion_protection          = var.deletion_protection
 
-  monitoring_interval          = var.monitoring_interval
-  monitoring_role_arn          = var.monitoring_role_arn
-  multi_az                     = var.multi_az
+  service              = local.databases.user.service
+  apply_immediately    = each.value.apply_immediately
+  db_subnet_group_name = each.value.subnet_group_name
+
+  username = each.value.username
+  password = each.value.password
+
+  parameter_group_name         = each.value.parameter_group_name
+  vpc_security_group_ids       = each.value.sg_ids
+  skip_final_snapshot          = each.value.skip_final_snapshot
+  publicly_accessible          = each.value.publicly_accessible
+  performance_insights_enabled = each.value.performance_insights_enabled
+  backup_retention_period      = each.value.backup_retention_period
+  deletion_protection          = each.value.deletion_protection
+  monitoring_interval          = each.value.monitoring_interval
+  monitoring_role_arn          = each.value.monitoring_role_arn
+  multi_az                     = each.value.multi_az
 }
