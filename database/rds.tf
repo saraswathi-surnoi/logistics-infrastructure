@@ -10,7 +10,7 @@ module "database" {
   apply_immediately =  var.apply_immediately
   db_subnet_group_name         = aws_db_subnet_group.dev_db.name
   
-  username                     = data.aws_ssm_parameter.user_db_password.value
+  username                     = data.aws_ssm_parameter.user_db_username.value
   password                     = data.aws_ssm_parameter.user_db_password.value
   
   parameter_group_name         = module.user_db_pg.name
