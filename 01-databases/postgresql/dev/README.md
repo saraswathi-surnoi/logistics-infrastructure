@@ -19,7 +19,7 @@
 
 ```hcl
 name        = "logistics-custom-postgres-params"
-family      = "postgres15"
+family      = "postgres17"
 description = "Custom PostgreSQL parameters for Logistics"
 ```
 
