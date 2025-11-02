@@ -79,3 +79,11 @@ module "feedback_db_pg" {
   parameters  = var.common_user_parameters
 }
 
+module "shipment_db_pg" {
+  source      = "../../../modules/aws-rds-paramergroup"
+  project     = var.project
+  environment = var.environment
+  db_name     = "shipment-db"
+  parameters  = var.common_user_parameters
+}
+

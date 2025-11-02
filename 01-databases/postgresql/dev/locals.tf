@@ -1,5 +1,5 @@
 locals {
-  db_secrets = toset(["user","manufacturer","quotations","transporter","driver","tracking","payment","documents","notification","feedback"])
+  db_secrets = toset(["user", "manufacturer", "quotations", "transporter", "driver", "tracking", "payment", "documents", "notification", "feedback", "shipment"])
 }
 
 
@@ -175,6 +175,24 @@ locals {
       parameter_group_name         = module.feedback_db_pg.name
       subnet_group_name            = aws_db_subnet_group.dev_db.name
       security_group_id            = aws_security_group.feedback_db.id
+      apply_immediately            = false
+      skip_final_snapshot          = true
+      publicly_accessible          = false
+      performance_insights_enabled = false
+      backup_retention_period      = 2
+      deletion_protection          = false
+      monitoring_interval          = 0
+      monitoring_role_arn          = null
+      multi_az                     = false
+    }
+    shipment = {
+      service                      = "shipment"
+      instance_class               = "db.t3.small"
+      username                     = data.aws_ssm_parameter.db_username["shipment"].value
+      password                     = data.aws_ssm_parameter.db_password["shipment"].value
+      parameter_group_name         = module.shipment_db_pg.name
+      subnet_group_name            = aws_db_subnet_group.dev_db.name
+      security_group_id            = aws_security_group.shipment_db.id
       apply_immediately            = false
       skip_final_snapshot          = true
       publicly_accessible          = false
