@@ -5,7 +5,7 @@ resource "aws_security_group" "jenkins_master" {
   tags = merge(
     var.sg_tags,
     {
-      Name = "${var.project}-${var.environment}-jenkins_master"
+      Name = "${var.project}-${var.environment}-jenkins-master"
     }
   )
 }
@@ -38,7 +38,7 @@ resource "aws_security_group" "jenkins_node" {
   tags = merge(
     var.sg_tags,
     {
-      Name = "${var.project}-${var.environment}-node"
+      Name = "${var.project}-${var.environment}-jenkins-node"
     }
   )
 }
