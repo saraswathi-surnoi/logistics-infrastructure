@@ -1,0 +1,30 @@
+variable "project" {
+  default = "logistics-mot"
+}
+
+variable "environment" {
+  default = "dev"
+}
+
+
+variable "sg_tags" {
+  default = {
+    component  = "jenkins",
+    created    = "royal-1158",
+    maintained = "devops-team"
+  }
+}
+
+variable "jenkins_master_ports" {
+  default = [22,8080]
+}
+
+variable "jenkins_node_ports" {
+  default = [22]
+}
+
+variable "jenkins_ingress_cidrs" {
+  description = "CIDR blocks allowed to connect to the database"
+  type        = list(string)
+  default = ["192.168.0.0/20", "10.0.0.0/16"]
+}
