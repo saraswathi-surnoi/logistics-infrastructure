@@ -10,7 +10,7 @@ locals {
 
 locals {
   instances = {
-    master = {
+    jenkins = {
       instance_type      = "t3a.medium"
       volume_size        = 80
       component          = "master"
