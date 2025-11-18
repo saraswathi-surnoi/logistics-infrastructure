@@ -26,6 +26,6 @@ sudo apt install jenkins -y
 sudo systemctl enable jenkins
 sudo systemctl start jenkins
 
-sudo apt install nginx -y   # Amazon Linux
+sudo apt install nginx -y 
 sudo systemctl enable nginx
 sudo systemctl start nginx
