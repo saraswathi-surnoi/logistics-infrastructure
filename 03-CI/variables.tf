@@ -67,7 +67,7 @@ variable "file_name" {
 }
 
 variable "jenkins_record_name" {
-  default = "jenkins.logistics.com"
+  default = "jenkins.dev.logistics"
 }
 
 variable "jenkins_master_records_type" {
