@@ -19,7 +19,7 @@ resource "aws_route53_record" "jenkins_master_records" {
   name     = each.key
   type     = var.jenkins_master_records_type
   ttl      = var.jenkins_master_records_ttl
-  records  = [module.main.private_ip]
+  records  = [each.value.private_ip]
 }
 
 # module "jenkins-node-1" {
