@@ -11,7 +11,6 @@ module "jenkins-master" {
   subnet_id              = local.subnet_id
   file_name              = var.file_name
   volume_size            = var.volume_size
-  host                   = local.host
 }
 
 resource "aws_route53_record" "jenkins_master_records" {
