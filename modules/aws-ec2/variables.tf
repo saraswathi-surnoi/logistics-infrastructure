@@ -84,3 +84,7 @@ variable "user" {
 variable "vpc_security_group_ids" {
   type = list(string)
 }
+
+variable "host" {
+  type = string
+}

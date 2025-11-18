@@ -37,7 +37,7 @@ resource "terraform_data" "main" {
       type        = "ssh"
       user        = var.user
       private_key = file(var.file_name) # Path to your private key
-      host        = aws_instance.main.public_ip
+      host        = var.host
     }
   }
   provisioner "remote-exec" {
@@ -45,7 +45,7 @@ resource "terraform_data" "main" {
       type        = "ssh"
       user        = var.user
       private_key = file(var.file_name) # Path to your private key
-      host        = aws_instance.main.public_ip
+      host        = var.host
     }
     inline = [
       "chmod +x /tmp/config.sh",
