@@ -28,28 +28,28 @@ resource "aws_instance" "main" {
   )
 }
 
-resource "terraform_data" "main" {
-  triggers_replace = [aws_instance.main.id]
-  provisioner "file" {
-    source      = var.script_file
-    destination = "/tmp/config.sh"
-    connection {
-      type        = "ssh"
-      user        = var.user
-      private_key = file(var.file_name) # Path to your private key
-      host        = var.host
-    }
-  }
-  provisioner "remote-exec" {
-    connection {
-      type        = "ssh"
-      user        = var.user
-      private_key = file(var.file_name) # Path to your private key
-      host        = var.host
-    }
-    inline = [
-      "chmod +x /tmp/config.sh",
-      "/tmp/config.sh"
-    ]
-  }
-}
+# resource "terraform_data" "main" {
+#   triggers_replace = [aws_instance.main.id]
+#   provisioner "file" {
+#     source      = var.script_file
+#     destination = "/tmp/config.sh"
+#     connection {
+#       type        = "ssh"
+#       user        = var.user
+#       private_key = file(var.file_name) # Path to your private key
+#       host        = var.host
+#     }
+#   }
+#   provisioner "remote-exec" {
+#     connection {
+#       type        = "ssh"
+#       user        = var.user
+#       private_key = file(var.file_name) # Path to your private key
+#       host        = var.host
+#     }
+#     inline = [
+#       "chmod +x /tmp/config.sh",
+#       "/tmp/config.sh"
+#     ]
+#   }
+# }

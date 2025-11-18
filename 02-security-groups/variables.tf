@@ -16,7 +16,7 @@ variable "sg_tags" {
 }
 
 variable "jenkins_master_ports" {
-  default = [22,8080]
+  default = [22,8080,80]
 }
 
 variable "jenkins_node_ports" {

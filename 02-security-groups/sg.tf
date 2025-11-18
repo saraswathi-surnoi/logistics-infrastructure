@@ -1,6 +1,6 @@
 resource "aws_security_group" "jenkins_master" {
   name        = "${var.project}-${var.environment}-jenkins-master"
-  description = "allowing 8080, SSH"
+  description = "allowing 8080, SSH,HTTP"
   vpc_id      = data.aws_ssm_parameter.vpc_id.value
   tags = merge(
     var.sg_tags,
