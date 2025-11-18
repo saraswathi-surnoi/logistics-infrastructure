@@ -22,3 +22,10 @@ echo "deb [signed-by=/etc/apt/keyrings/jenkins-keyring.asc]" \
 
 sudo apt update
 sudo apt install jenkins -y
+
+sudo systemctl enable jenkins
+sudo systemctl start jenkins
+
+sudo apt install nginx -y   # Amazon Linux
+sudo systemctl enable nginx
+sudo systemctl start nginx
