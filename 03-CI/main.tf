@@ -14,11 +14,12 @@ module "main" {
 }
 
 resource "aws_route53_record" "jenkins_master_records" {
-  zone_id = aws_route53_zone.private_zone.id
-  name    = var.jenkins_record_name
-  type    = var.jenkins_master_records_type
-  ttl     = var.jenkins_master_records_ttl
-  records = [module.main[0].private_ip]
+  for_each = module.main
+  zone_id  = aws_route53_zone.private_zone.id
+  name     = each.key
+  type     = var.jenkins_master_records_type
+  ttl      = var.jenkins_master_records_ttl
+  records  = [module.main.private_ip]
 }
 
 # module "jenkins-node-1" {
