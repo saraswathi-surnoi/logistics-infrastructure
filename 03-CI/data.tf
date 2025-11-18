@@ -12,6 +12,10 @@ data "aws_ami" "custom_ami" {
   }
 }
 
+data "aws_ssm_parameter" "vpc_id" {
+  name = "/${var.project}/dev/vpc_id"
+}
+
 data "aws_ssm_parameter" "dev_private_subnets" {
   name = "/${var.project}/dev/private_subnets"
 }
