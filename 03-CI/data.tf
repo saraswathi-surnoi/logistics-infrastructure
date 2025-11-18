@@ -28,7 +28,3 @@ data "aws_ssm_parameter" "jenkins_master_sg_id" {
 data "aws_ssm_parameter" "jenkins_node_sg_id" {
   name = "/${var.project}/dev/jenkins_node_sg_id"
 }
-
-data "aws_ssm_parameter" "private_host_zone_id" {
-  name = "/${var.project}/dev/private_host_zone"
-}

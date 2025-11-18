@@ -14,7 +14,7 @@ module "jenkins-master" {
 }
 
 resource "aws_route53_record" "jenkins_master_records" {
-  zone_id = data.aws_ssm_parameter.private_host_zone_id.value
+  zone_id = aws_route53_zone.private_zone.id
   name    = var.jenkins_record_name
   type    = var.jenkins_master_records_type
   ttl     = var.jenkins_master_records_ttl
