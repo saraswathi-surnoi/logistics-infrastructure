@@ -11,3 +11,10 @@ resource "aws_ssm_parameter" "jenkins_node_sg_id" {
   value  = aws_security_group.jenkins_node.id
   key_id = "alias/aws/ssm"
 }
+
+resource "aws_ssm_parameter" "sonarqube_sg_id" {
+  name   = "/${var.project}/${var.environment}/sonarqube_sg_id"
+  type   = "SecureString"
+  value  = aws_security_group.sonarqube.id
+  key_id = "alias/aws/ssm"
+}
