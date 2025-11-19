@@ -1,11 +1,11 @@
 resource "aws_security_group" "jenkins_master" {
-  name        = "${var.project}-${var.environment}-jenkins-master"
+  name        = "${var.project}-jenkins-master"
   description = "allowing 8080, SSH,HTTP"
   vpc_id      = data.aws_ssm_parameter.vpc_id.value
   tags = merge(
     var.sg_tags,
     {
-      Name = "${var.project}-${var.environment}-jenkins-master"
+      Name = "${var.project}-jenkins-master"
     }
   )
 }
@@ -32,13 +32,13 @@ resource "aws_security_group_rule" "jenkins_master_egress_rules" {
 }
 
 resource "aws_security_group" "jenkins_node" {
-  name        = "${var.project}-${var.environment}-jenkins-node"
+  name        = "${var.project}-jenkins-node"
   description = "allowing 8080, SSH"
   vpc_id      = data.aws_ssm_parameter.vpc_id.value
   tags = merge(
     var.sg_tags,
     {
-      Name = "${var.project}-${var.environment}-jenkins-node"
+      Name = "${var.project}-jenkins-node"
     }
   )
 }
@@ -61,5 +61,38 @@ resource "aws_security_group_rule" "jenkins_node_egress_rules" {
   protocol          = "-1"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = aws_security_group.jenkins_node.id
+  description       = "Allow all outbound traffic from RDS instance for updates, backups, and monitoring"
+}
+
+resource "aws_security_group" "sonarqube" {
+  name        = "${var.project}-sonarqube"
+  description = "allowing 9000, SSH"
+  vpc_id      = data.aws_ssm_parameter.vpc_id.value
+  tags = merge(
+    var.sg_tags,
+    {
+      Name = "${var.project}-sonarqube"
+    }
+  )
+}
+
+resource "aws_security_group_rule" "sonarqube_ingress_rules" {
+  count             = length(var.sonarqube_ports)
+  type              = "ingress"
+  from_port         = var.sonarqube_ports[count.index]
+  to_port           = var.sonarqube_ports[count.index]
+  protocol          = "tcp"
+  cidr_blocks       = var.jenkins_ingress_cidrs #VPN and private subents
+  security_group_id = aws_security_group.sonarqube.id
+  description       = "Allow inbound on port ${var.sonarqube_ports[count.index]}"
+}
+
+resource "aws_security_group_rule" "sonarqube_egress_rules" {
+  type              = "egress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.sonarqube.id
   description       = "Allow all outbound traffic from RDS instance for updates, backups, and monitoring"
 }

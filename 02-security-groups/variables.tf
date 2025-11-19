@@ -16,15 +16,19 @@ variable "sg_tags" {
 }
 
 variable "jenkins_master_ports" {
-  default = [22,8080,80]
+  default = [22, 8080, 80]
 }
 
 variable "jenkins_node_ports" {
   default = [22]
 }
 
+variable "sonarqube_ports" {
+  default = [9000, 22]
+}
+
 variable "jenkins_ingress_cidrs" {
   description = "CIDR blocks allowed to connect to the database"
   type        = list(string)
-  default = ["192.168.0.0/20", "10.0.0.0/16"]
+  default     = ["192.168.0.0/20", "10.0.0.0/16"]
 }
