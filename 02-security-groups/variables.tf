@@ -24,7 +24,7 @@ variable "jenkins_node_ports" {
 }
 
 variable "sonarqube_ports" {
-  default = [9000, 22]
+  default = [9000, 22,2375]
 }
 
 variable "jenkins_ingress_cidrs" {
