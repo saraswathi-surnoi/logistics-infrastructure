@@ -37,7 +37,7 @@ module "jenkins_nginx" {
 }
 
 resource "aws_route53_record" "jenkins-nginx" {
-  zone_id = data.aws_ssm_parameter.public_zone_id
+  zone_id = data.aws_ssm_parameter.public_zone_id.value
   name = "jenkins-logistics.${var.domain}"
   type = "A"
   records = [module.jenkins_nginx.public_ip]
