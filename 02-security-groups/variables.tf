@@ -27,8 +27,17 @@ variable "sonarqube_ports" {
   default = [9000, 22,2375]
 }
 
+variable "jenkins_nginx_ports" {
+  default = [22, 80]
+}
+
 variable "jenkins_ingress_cidrs" {
   description = "CIDR blocks allowed to connect to the database"
   type        = list(string)
   default     = ["192.168.0.0/20", "10.0.0.0/16"]
+}
+variable "jenkins_nginx_ingress_cidrs" {
+  description = "CIDR blocks allowed to connect to the database"
+  type        = list(string)
+  default     = ["0.0.0.0/0"]
 }

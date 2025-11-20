@@ -28,7 +28,7 @@ resource "aws_security_group_rule" "jenkins_master_egress_rules" {
   protocol          = "-1"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = aws_security_group.jenkins_master.id
-  description       = "Allow all outbound traffic from RDS instance for updates, backups, and monitoring"
+  description       = "Allow all outbound traffic from jenkins-master instance for updates, backups, and monitoring"
 }
 
 resource "aws_security_group" "jenkins_node" {
@@ -61,7 +61,7 @@ resource "aws_security_group_rule" "jenkins_node_egress_rules" {
   protocol          = "-1"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = aws_security_group.jenkins_node.id
-  description       = "Allow all outbound traffic from RDS instance for updates, backups, and monitoring"
+  description       = "Allow all outbound traffic from jenkins-node instance for updates, backups, and monitoring"
 }
 
 resource "aws_security_group" "sonarqube" {
@@ -94,5 +94,40 @@ resource "aws_security_group_rule" "sonarqube_egress_rules" {
   protocol          = "-1"
   cidr_blocks       = ["0.0.0.0/0"]
   security_group_id = aws_security_group.sonarqube.id
-  description       = "Allow all outbound traffic from RDS instance for updates, backups, and monitoring"
+  description       = "Allow all outbound traffic from sonarqube instance for updates, backups, and monitoring"
+}
+
+
+
+resource "aws_security_group" "jenkins_nginx" {
+  name        = "${var.project}-jenkins-nginx"
+  description = "allowing 80, SSH"
+  vpc_id      = data.aws_ssm_parameter.vpc_id.value
+  tags = merge(
+    var.sg_tags,
+    {
+      Name = "${var.project}--jenkins-nginx"
+    }
+  )
+}
+
+resource "aws_security_group_rule" "jenkins_nginx_ingress_rules" {
+  count             = length(var.sonarqube_ports)
+  type              = "ingress"
+  from_port         = var.jenkins_nginx_ports[count.index]
+  to_port           = var.jenkins_nginx_ports[count.index]
+  protocol          = "tcp"
+  cidr_blocks       = var.jenkins_nginx_ingress_cidrs #VPN and private subents
+  security_group_id = aws_security_group.jenkins_nginx.id
+  description       = "Allow inbound on port ${var.jenkins_nginx_ports[count.index]}"
+}
+
+resource "aws_security_group_rule" "jenkins_nginx_egress_rules" {
+  type              = "egress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.jenkins_nginx.id
+  description       = "Allow all outbound traffic from nginx instance for updates, backups, and monitoring"
 }
