@@ -11,14 +11,15 @@ resource "aws_security_group" "jenkins_master" {
 }
 
 resource "aws_security_group_rule" "jenkins_master_ingress_rules" {
-  count             = length(var.jenkins_master_ports)
-  type              = "ingress"
-  from_port         = var.jenkins_master_ports[count.index]
-  to_port           = var.jenkins_master_ports[count.index]
-  protocol          = "tcp"
-  cidr_blocks       = var.jenkins_ingress_cidrs #VPN and private subents
-  security_group_id = aws_security_group.jenkins_master.id
-  description       = "Allow inbound on port ${var.jenkins_master_ports[count.index]}"
+  count                    = length(var.jenkins_master_ports)
+  type                     = "ingress"
+  from_port                = var.jenkins_master_ports[count.index]
+  to_port                  = var.jenkins_master_ports[count.index]
+  protocol                 = "tcp"
+  cidr_blocks              = var.jenkins_ingress_cidrs #VPN and private subents
+  security_group_id        = aws_security_group.jenkins_master.id
+  source_security_group_id = aws_security_group.jenkins_nginx.id
+  description              = "Allow inbound on port ${var.jenkins_master_ports[count.index]}"
 }
 
 resource "aws_security_group_rule" "jenkins_master_egress_rules" {
@@ -117,7 +118,7 @@ resource "aws_security_group_rule" "jenkins_nginx_ingress_rules" {
   from_port         = var.jenkins_nginx_ports[count.index]
   to_port           = var.jenkins_nginx_ports[count.index]
   protocol          = "tcp"
-  cidr_blocks       = var.jenkins_nginx_ingress_cidrs 
+  cidr_blocks       = var.jenkins_nginx_ingress_cidrs
   security_group_id = aws_security_group.jenkins_nginx.id
   description       = "Allow inbound on port ${var.jenkins_nginx_ports[count.index]}"
 }
