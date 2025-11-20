@@ -33,3 +33,15 @@ variable "jenkins_master_records_ttl" {
 variable "private_zone" {
   default = "logistics.com"
 }
+
+variable "nginx_instance_type" {
+  default = "t3a.micro"
+}
+
+variable "nginx_component" {
+  default = "nginx"
+}
+
+variable "nginx_volume_size" {
+  default = 10
+}

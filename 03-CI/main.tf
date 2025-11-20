@@ -22,3 +22,16 @@ resource "aws_route53_record" "jenkins_master_records" {
   records  = [each.value.private_ip]
 }
 
+module "jenkins_nginx" {
+  source                 = "../modules/aws-ec2"
+  ami_id                 = data.aws_ami.custom_ami.id
+  instance_type          = var.nginx_instance_type
+  vpc_security_group_ids = local.nginx_security_group_ids
+  key_name               = var.key_name
+  project                = var.project
+  environment            = var.environment
+  component              = var.nginx_component
+  subnet_id              = local.public_subnet_id
+  file_name              = var.file_name
+  volume_size            = var.nginx_volume_size
+}
