@@ -17,8 +17,8 @@ resource "aws_route53_record" "jenkins_master_records" {
   for_each = module.main
   zone_id  = aws_route53_zone.private_zone.id
   name     = each.key
-  type     = var.jenkins_master_records_type
-  ttl      = var.jenkins_master_records_ttl
+  type     = var.records_type
+  ttl      = var.records_ttl
   records  = [each.value.private_ip]
 }
 
@@ -38,7 +38,8 @@ module "jenkins_nginx" {
 
 resource "aws_route53_record" "jenkins-nginx" {
   zone_id = data.aws_ssm_parameter.public_zone_id.value
-  name = "jenkins-logistics.${var.domain}"
-  type = "A"
+  name    = "jenkins-logistics.${var.domain}"
+  type    = var.records_type
+  ttl     = var.records_ttl
   records = [module.jenkins_nginx.public_ip]
 }

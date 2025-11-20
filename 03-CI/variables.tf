@@ -22,11 +22,11 @@ variable "jenkins_record_name" {
   default = "jenkins"
 }
 
-variable "jenkins_master_records_type" {
+variable "records_type" {
   default = "A"
 }
 
-variable "jenkins_master_records_ttl" {
+variable "records_ttl" {
   default = 300
 }
 
