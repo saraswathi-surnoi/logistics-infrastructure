@@ -45,3 +45,7 @@ variable "nginx_component" {
 variable "nginx_volume_size" {
   default = 20
 }
+
+variable "domain" {
+  default = "surnoi.in" # temporary purpose
+}
