@@ -106,7 +106,7 @@ resource "aws_security_group" "jenkins_nginx" {
   tags = merge(
     var.sg_tags,
     {
-      Name = "${var.project}--jenkins-nginx"
+      Name = "${var.project}-jenkins-nginx"
     }
   )
 }

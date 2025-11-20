@@ -43,5 +43,5 @@ variable "nginx_component" {
 }
 
 variable "nginx_volume_size" {
-  default = 10
+  default = 20
 }
