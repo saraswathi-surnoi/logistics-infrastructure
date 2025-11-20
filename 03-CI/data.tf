@@ -40,3 +40,8 @@ data "aws_ssm_parameter" "sonarqube_sg_id" {
 data "aws_ssm_parameter" "nginx_sg_id" {
   name = "/${var.project}/dev/jenkins_nginx_sg_id"
 }
+
+
+data "aws_ssm_parameter" "public_zone_id" {
+  name = "/fusionIQ/dev/zone_id" # not for long
+}

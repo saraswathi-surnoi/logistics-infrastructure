@@ -35,3 +35,10 @@ module "jenkins_nginx" {
   file_name              = var.file_name
   volume_size            = var.nginx_volume_size
 }
+
+resource "aws_route53_record" "jenkins-nginx" {
+  zone_id = data.aws_ssm_parameter.public_zone_id
+  name = "jenkins-logistics.${var.domain}"
+  type = "A"
+  records = [module.jenkins_nginx.public_ip]
+}
