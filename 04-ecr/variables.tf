@@ -7,7 +7,7 @@ variable "project" {
 }
 
 variable "environment" {
-  default = "jenkins"
+  default = "dev"
 }
 
 variable "key_name" {
@@ -20,7 +20,7 @@ variable "file_name" {
 
 variable "components" {
   default = [
-    "user","apigateway","servicediscovery"
+    "user", "apigateway", "servicediscovery"
   ]
 }
 
