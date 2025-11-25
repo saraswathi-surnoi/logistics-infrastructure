@@ -20,7 +20,7 @@ variable "file_name" {
 
 variable "components" {
   default = [
-    "user", "apigateway", "servicediscovery"
+    "service-apigateway", "service-discovery", "user"
   ]
 }
 
