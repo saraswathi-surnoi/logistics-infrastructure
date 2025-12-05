@@ -36,10 +36,10 @@ module "jenkins_nginx" {
   volume_size            = var.nginx_volume_size
 }
 
-resource "aws_route53_record" "jenkins-nginx" {
-  zone_id = data.aws_ssm_parameter.public_zone_id.value
-  name    = "jenkins-logistics-mot.${var.domain}"
-  type    = var.records_type
-  ttl     = var.records_ttl
-  records = [module.jenkins_nginx.public_ip]
-}
+# resource "aws_route53_record" "jenkins-nginx" {
+#   zone_id = data.aws_ssm_parameter.public_zone_id.value
+#   name    = "jenkins-logistics-mot.${var.domain}"
+#   type    = var.records_type
+#   ttl     = var.records_ttl
+#   records = [module.jenkins_nginx.public_ip]
+# }
