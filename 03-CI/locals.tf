@@ -43,7 +43,7 @@ locals {
       security_group_ids = [data.aws_ssm_parameter.sonarqube_sg_id.value]
     }
     aiml_node = {
-      instance_type      = "t3a.medium"
+      instance_type      = "t3a.xlarge"
       volume_size        = 50
       component          = "aiml_node"
       security_group_ids = [data.aws_ssm_parameter.jenkins_node_sg_id.value]
