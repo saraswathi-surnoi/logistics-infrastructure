@@ -87,3 +87,18 @@ module "shipment_db_pg" {
   parameters  = var.common_user_parameters
 }
 
+module "broker_db_pg" {
+  source      = "../../../modules/aws-rds-paramergroup"
+  project     = var.project
+  environment = var.environment
+  db_name     = "broker-db"
+  parameters  = var.common_user_parameters
+}
+
+module "driverfeed_db_pg" {
+  source      = "../../../modules/aws-rds-paramergroup"
+  project     = var.project
+  environment = var.environment
+  db_name     = "driverfeed-db"
+  parameters  = var.common_user_parameters
+}
