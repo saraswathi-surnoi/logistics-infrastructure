@@ -1,5 +1,5 @@
 locals {
-  db_secrets = toset(["user", "manufacturer", "quotations", "transporter", "driver", "tracking", "payment", "documents", "notification", "feedback", "shipment"])
+  db_secrets = toset(["user", "manufacturer", "quotations", "transporter", "driver", "tracking", "payment", "documents", "notification", "feedback", "shipment", "broker", "driverfeed"])
 }
 
 
@@ -193,6 +193,42 @@ locals {
       parameter_group_name         = module.shipment_db_pg.name
       subnet_group_name            = aws_db_subnet_group.dev_db.name
       security_group_id            = aws_security_group.shipment_db.id
+      apply_immediately            = false
+      skip_final_snapshot          = true
+      publicly_accessible          = false
+      performance_insights_enabled = false
+      backup_retention_period      = 2
+      deletion_protection          = false
+      monitoring_interval          = 0
+      monitoring_role_arn          = null
+      multi_az                     = false
+    }
+    broker = {
+      service                      = "broker"
+      instance_class               = "db.t3.small"
+      username                     = data.aws_ssm_parameter.db_username["broker"].value
+      password                     = data.aws_ssm_parameter.db_password["broker"].value
+      parameter_group_name         = module.broker_db_pg.name
+      subnet_group_name            = aws_db_subnet_group.dev_db.name
+      security_group_id            = aws_security_group.broker_db.id
+      apply_immediately            = false
+      skip_final_snapshot          = true
+      publicly_accessible          = false
+      performance_insights_enabled = false
+      backup_retention_period      = 2
+      deletion_protection          = false
+      monitoring_interval          = 0
+      monitoring_role_arn          = null
+      multi_az                     = false
+    }
+    driverfeed = {
+      service                      = "driverfeed"
+      instance_class               = "db.t3.small"
+      username                     = data.aws_ssm_parameter.db_username["driverfeed"].value
+      password                     = data.aws_ssm_parameter.db_password["driverfeed"].value
+      parameter_group_name         = module.driverfeed_db_pg.name
+      subnet_group_name            = aws_db_subnet_group.dev_db.name
+      security_group_id            = aws_security_group.driverfeed_db.id
       apply_immediately            = false
       skip_final_snapshot          = true
       publicly_accessible          = false

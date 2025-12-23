@@ -141,3 +141,36 @@ resource "aws_security_group_rule" "jenkins_nginx_egress_rules" {
   security_group_id = aws_security_group.jenkins_nginx.id
   description       = "Allow all outbound traffic from nginx instance for updates, backups, and monitoring"
 }
+
+resource "aws_security_group" "mobSF" {
+  name        = "${var.project}-jenkins-mobSF"
+  description = "allowing 80,8000, SSH"
+  vpc_id      = data.aws_ssm_parameter.vpc_id.value
+  tags = merge(
+    var.sg_tags,
+    {
+      Name = "${var.project}-jenkins-mobSF"
+    }
+  )
+}
+
+resource "aws_security_group_rule" "mobSF_ingress_rules" {
+  count             = length(var.jenkins_mobSF_ports)
+  type              = "ingress"
+  from_port         = var.jenkins_mobSF_ports[count.index]
+  to_port           = var.jenkins_mobSF_ports[count.index]
+  protocol          = "tcp"
+  cidr_blocks       = var.jenkins_mobSF_ingress_cidrs 
+  security_group_id = aws_security_group.mobSF.id
+  description       = "Allow inbound on port ${var.jenkins_mobSF_ports[count.index]}"
+}
+
+resource "aws_security_group_rule" "mobSF_egress_rules" {
+  type              = "egress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.mobSF.id
+  description       = "Allow all outbound traffic from nginx instance for updates, backups, and monitoring"
+}
