@@ -54,11 +54,17 @@ locals {
       component          = "frontend-node"
       security_group_ids = [data.aws_ssm_parameter.jenkins_node_sg_id.value]
     }
-    mobSF = {
-      instance_type      = "t3a.large"
+    deploy_node = {
+      instance_type      = "t3a.medium"
       volume_size        = 50
-      component          = "mobSF"
-      security_group_ids = [data.aws_ssm_parameter.mobSF_sg_id.value]
+      component          = "deploy-node-1"
+      security_group_ids = [data.aws_ssm_parameter.jenkins_node_sg_id.value]
     }
+    # mobSF = {
+    #   instance_type      = "t3a.large"
+    #   volume_size        = 50
+    #   component          = "mobSF"
+    #   security_group_ids = [data.aws_ssm_parameter.mobSF_sg_id.value]
+    # }
   }
 }
