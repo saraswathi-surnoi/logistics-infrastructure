@@ -22,8 +22,6 @@ variable "max_allocated_storage" {
   default = 30
 }
 
-
-
 variable "sg_tags" {
   default = {
     component  = "database",
@@ -31,7 +29,6 @@ variable "sg_tags" {
     maintained = "devops-team"
   }
 }
-
 
 variable "backend_ports" {
   default = [5432]

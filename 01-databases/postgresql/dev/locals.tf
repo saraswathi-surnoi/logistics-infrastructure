@@ -2,7 +2,6 @@ locals {
   db_secrets = toset(["user", "manufacturer", "quotations", "transporter", "driver", "tracking", "payment", "documents", "notification", "feedback", "shipment", "broker", "driverfeed"])
 }
 
-
 locals {
   databases = {
     user = {

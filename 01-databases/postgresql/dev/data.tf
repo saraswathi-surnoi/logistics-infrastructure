@@ -6,8 +6,6 @@ data "aws_ssm_parameter" "dev_database_subnets" {
   name = "/${var.project}/dev/database_subnets"
 }
 
-
-
 # user db
 data "aws_ssm_parameter" "db_username" {
   for_each = local.db_secrets

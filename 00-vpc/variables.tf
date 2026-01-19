@@ -16,7 +16,6 @@ variable "vpc_tags" {
     created = "devops"
   }
 }
-
 # variable "public_cidr_block" {
 #   type    = list(any)
 #   default = ["10.0.0.0/20", "10.0.16.0/20"]
