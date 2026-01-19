@@ -12,7 +12,6 @@
 > ⚠️ Since most parameters are set with `apply_method = "pending-reboot"`, they only take effect after **restarting the RDS instance**.
 
 ---
-
 ## 🔎 Parameter explanations
 
 ### 🔹 Basic resource info
